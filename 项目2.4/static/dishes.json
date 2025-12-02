@@ -1,0 +1,725 @@
+{
+  "川菜": [
+    {
+      "name": "水煮牛肉",
+      "score": 4.5,
+      "img": "https://img95.699pic.com/photo/50248/1512.jpg_wh860.jpg",
+      "time": "45分钟",
+      "desc": "这道经典的川菜以嫩滑的牛肉片和麻辣鲜香的汤底著称，是川菜中的代表作之一。"
+    },
+    {
+      "name": "麻婆豆腐",
+      "score": 4.8,
+      "img": "https://img95.699pic.com/photo/50248/3649.jpg_wh860.jpg",
+      "time": "30分钟",
+      "desc": "传统川菜，具有'麻、辣、鲜、香、嫩、烫、形'的特点。"
+    },
+    {
+      "name": "宫保鸡丁",
+      "score": 4.6,
+      "img": "https://materials.cdn.bcebos.com/images/28792397/3f2695259ddbf891f560a13aa9630be2.jpeg",
+      "time": "25分钟",
+      "desc": "川菜经典，鸡肉嫩滑，花生香脆，口味鲜美。"
+    },
+    {
+      "name": "回锅肉",
+      "score": 4.7,
+      "img": "https://ts4.tc.mm.bing.net/th/id/OIP-C.eLKszHrDvrweelk45M3vowHaJx?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "30分钟",
+      "desc": "川菜代表菜之一，肥瘦相间，口感丰富。"
+    },
+    {
+      "name": "夫妻肺片",
+      "score": 4.4,
+      "img": "https://tse2-mm.cn.bing.net/th/id/OIP-C.eg0qz2US5Jp0m-M0cn2XAQHaE7?w=233&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "40分钟",
+      "desc": "四川传统名菜，麻辣鲜香，口感丰富。"
+    },
+    {
+      "name": "鱼香肉丝",
+      "score": 4.5,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.f3793bb9e097a9b0b9448ceb5fe01975?rik=EeFVGN6vc68T4g&riu=http%3a%2f%2fwww.weiyoums.com%2fdata%2fupload%2f2017%2f1230%2f17%2f5a475f30309a4_660_437_660_437.jpg&ehk=1EAI2mI35i9vXUWM1iLMB7pmexuCNEtkuIHvEdg8LTw%3d&risl=&pid=ImgRaw&r=0",
+      "time": "25分钟",
+      "desc": "川菜经典，口味酸甜微辣，非常下饭。"
+    },
+    {
+      "name": "辣子鸡",
+      "score": 4.6,
+      "img": "https://ts2.tc.mm.bing.net/th/id/OIP-C.BleJ5RiDKiwnb50_WCazqwHaER?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "35分钟",
+      "desc": "麻辣鲜香，鸡肉外酥内嫩，是川菜中的经典。"
+    },
+    {
+      "name": "口水鸡",
+      "score": 4.3,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.053987889824e3250411cbfa71b16347?rik=6s8C0FMV06y%2fzw&riu=http%3a%2f%2fimg95.699pic.com%2fphoto%2f50082%2f0774.jpg_wh860.jpg&ehk=QhWilL1nbJXQpXCPpoFjRgxQ7Ewc6DIcyHNpYHf4Mlc%3d&risl=&pid=ImgRaw&r=0",
+      "time": "30分钟",
+      "desc": "四川名菜，鸡肉嫩滑，麻辣鲜香。"
+    },
+    {
+      "name": "酸菜鱼",
+      "score": 4.7,
+      "img": "https://bpic.588ku.com/back_origin_min_pic/20/04/07/9d2f1b5774c42bb838e7ecee58162291.jpg",
+      "time": "45分钟",
+      "desc": "川菜经典，鱼肉鲜嫩，汤汁酸辣开胃。"
+    },
+    {
+      "name": "毛血旺",
+      "score": 4.5,
+      "img": "https://tse1-mm.cn.bing.net/th/id/OIP-C.LiZ3ryTgmom1S5IpULVc_QHaE9?w=250&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "50分钟",
+      "desc": "川菜代表菜之一，麻辣鲜香，内容丰富。"
+    },
+    {
+      "name": "水煮鱼",
+      "score": 4.6,
+      "img": "https://ts3.tc.mm.bing.net/th/id/OIP-C.vFf2fIK-9rmzZJOzcxouAgHaEA?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "40分钟",
+      "desc": "川菜经典，鱼片嫩滑，麻辣鲜香。"
+    },
+    {
+      "name": "干锅肥肠",
+      "score": 4.4,
+      "img": "https://tse2-mm.cn.bing.net/th/id/OIP-C.ViBFLAJPwZ8FV1ULxLoIdwHaE7?w=282&h=188&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "50分钟",
+      "desc": "川菜经典，肥肠香糯，麻辣鲜香。"
+    },
+    {
+      "name": "口水鸭",
+      "score": 4.2,
+      "img": "https://img95.699pic.com/photo/50082/0774.jpg_wh860.jpg",
+      "time": "45分钟",
+      "desc": "四川名菜，鸭肉鲜嫩，麻辣鲜香。"
+    }
+  ],
+  "西餐": [
+    {
+      "name": "法式牛排",
+      "score": 4.0,
+      "img": "https://img.redocn.com/sheying/20160831/fashifeiliniupai_6937615.jpg",
+      "time": "30分钟",
+      "desc": "选用优质的牛肉，煎至表面金黄，内部粉嫩，搭配黑椒酱汁和时令蔬菜，口感丰富。"
+    },
+    {
+      "name": "意大利面",
+      "score": 4.2,
+      "img": "https://pic.52112.com/180205/180205156/RzySzxqS3A.jpg",
+      "time": "25分钟",
+      "desc": "以酱汁和面条的搭配为特色，口味多样。"
+    },
+    {
+      "name": "奶油蘑菇汤",
+      "score": 4.3,
+      "img": "https://tse1-mm.cn.bing.net/th/id/OIP-C.JtngMG37C7b8meYR0YNqRgHaE7?w=283&h=188&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "35分钟",
+      "desc": "西餐经典汤品，口感浓郁，奶香四溢。"
+    },
+    {
+      "name": "凯撒沙拉",
+      "score": 4.1,
+      "img": "https://ts2.tc.mm.bing.net/th/id/OIP-C.PGLTBsLfRSckuV1BiIt2JwHaDh?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "15分钟",
+      "desc": "西式沙拉经典，清爽可口，营养丰富。"
+    },
+    {
+      "name": "烤羊排",
+      "score": 4.5,
+      "img": "https://img95.699pic.com/photo/50124/9326.jpg_wh860.jpg",
+      "time": "60分钟",
+      "desc": "西餐经典主菜，羊肉鲜嫩多汁，香味浓郁。"
+    },
+    {
+      "name": "海鲜烩饭",
+      "score": 4.4,
+      "img": "https://ts4.tc.mm.bing.net/th/id/OIP-C.3kMzqUPYvBkWuWOW4TtyJQHaFj?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "45分钟",
+      "desc": "西式烩饭，海鲜丰富，口感鲜美。"
+    },
+    {
+      "name": "芝士蛋糕",
+      "score": 4.6,
+      "img": "https://img95.699pic.com/photo/60012/0012.jpg_wh860.jpg",
+      "time": "70分钟",
+      "desc": "西式甜点经典，口感细腻，奶香浓郁。"
+    },
+    {
+      "name": "牛油果吐司",
+      "score": 4.0,
+      "img": "https://ts3.tc.mm.bing.net/th/id/OIP-C.-g7UDWKewHtOu6xHg7aw9QHaFi?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "10分钟",
+      "desc": "西式早餐经典，健康美味，制作简单。"
+    },
+    {
+      "name": "罗宋汤",
+      "score": 4.2,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.3f057e8cf5fd7b2995a068f07a673e62?rik=ubl3FTPAfvvslA&riu=http%3a%2f%2fn.sinaimg.cn%2fsinakd20210223ac%2f133%2fw2000h1333%2f20210223%2f2b84-kkmphps5559130.jpg&ehk=KThREXU9Q%2b%2bGWJ%2ffcLetIhDsk7ZQfZKoy%2bRnHPtyxkI%3d&risl=&pid=ImgRaw&r=0",
+      "time": "60分钟",
+      "desc": "俄式汤品，蔬菜丰富，营养均衡。"
+    },
+    {
+      "name": "法式洋葱汤",
+      "score": 4.3,
+      "img": "https://ts2.tc.mm.bing.net/th/id/OIP-C.kHWUY-3Rulalv4wjYOAKxAHaE7?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "50分钟",
+      "desc": "法式经典汤品，洋葱香甜，汤汁浓郁。"
+    },
+    {
+      "name": "惠灵顿牛排",
+      "score": 4.7,
+      "img": "https://img95.699pic.com/photo/60000/2684.jpg_wh860.jpg",
+      "time": "90分钟",
+      "desc": "英式经典大菜，制作工艺复杂，口感丰富。"
+    },
+    {
+      "name": "西班牙海鲜饭",
+      "score": 4.5,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.e85b1342c52c3cc8700a32af39395f2c?rik=%2bUfWIrGoMZicag&riu=http%3a%2f%2fi2.chuimg.com%2f5249db3a885111e6a9a10242ac110002_640w_400h.jpg%3fimageView2%2f2%2fw%2f660%2finterlace%2f1%2fq%2f90&ehk=UfFzAjtk%2fEpBxsNlX4WLGI6pc0QRZpfryRn%2bbj9SV2k%3d&risl=&pid=ImgRaw&r=0",
+      "time": "60分钟",
+      "desc": "西班牙国菜，海鲜丰富，米饭香糯。"
+    },
+    {
+      "name": "拿破仑蛋糕",
+      "score": 4.4,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.6d5bedd130d4a9ce2c069f6e57965863?rik=6TGs0LxQDznwhQ&riu=http%3a%2f%2fwww.wdmcake.cn%2fimages%2f201111%2fgoods_img%2f404_P_1320695376726.jpg&ehk=0V7HoaIoI9qSnOrVcaKkYIow69HLswl%2foXCyTbW0jBQ%3d&risl=&pid=ImgRaw&r=0",
+      "time": "80分钟",
+      "desc": "法式经典甜点，层次丰富，口感酥脆。"
+    }
+  ],
+  "素食": [
+    {
+      "name": "田园沙拉",
+      "score": 5.0,
+      "img": "https://img95.699pic.com/photo/50248/3396.jpg_wh300.jpg!/fh/300/quality/90",
+      "time": "15分钟",
+      "desc": "新鲜的蔬菜搭配自制沙拉酱，清爽可口，富含维生素和膳食纤维，是健康饮食的首选。"
+    },
+    {
+      "name": "蔬菜汤",
+      "score": 4.6,
+      "img": "https://img95.699pic.com/photo/50248/3397.jpg_wh860.jpg",
+      "time": "20分钟",
+      "desc": "用多种蔬菜熬制而成，营养丰富。"
+    },
+    {
+      "name": "素炒三丝",
+      "score": 4.2,
+      "img": "https://cp1.douguo.com/upload/caiku/d/2/a/yuan_d2f1eccd283c71ea187c7bc2511afc2a.jpg",
+      "time": "15分钟",
+      "desc": "素食经典，色彩丰富，口感清爽。"
+    },
+    {
+      "name": "素春卷",
+      "score": 4.3,
+      "img": "https://imgs.699pic.com/images/600/639/517.jpg!detail.v1",
+      "time": "30分钟",
+      "desc": "素食经典小吃，外酥内嫩，清香可口。"
+    },
+    {
+      "name": "素什锦",
+      "score": 4.1,
+      "img": "https://ts3.tc.mm.bing.net/th/id/OIP-C.n_6SYQhhsNFCdhk1U5OtkwHaFD?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "25分钟",
+      "desc": "多种蔬菜搭配，营养均衡，口感丰富。"
+    },
+    {
+      "name": "素炒饭",
+      "score": 4.0,
+      "img": "https://img95.699pic.com/photo/50545/6106.jpg_wh860.jpg",
+      "time": "20分钟",
+      "desc": "素食经典主食，简单美味，营养丰富。"
+    },
+    {
+      "name": "素饺子",
+      "score": 4.4,
+      "img": "https://ts4.tc.mm.bing.net/th/id/OIP-C.O5G4ltxG4sSOKE35pvguQgHaF7?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "40分钟",
+      "desc": "素食经典面食，馅料丰富，口感鲜美。"
+    },
+    {
+      "name": "素包子",
+      "score": 4.2,
+      "img": "https://img.alicdn.com/bao/uploaded/i2/847621211/O1CN01V5SO9g1KogA1ABHrp_!!847621211.jpg",
+      "time": "45分钟",
+      "desc": "素食经典面食，松软可口，馅料丰富。"
+    },
+    {
+      "name": "凉拌黄瓜",
+      "score": 4.0,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.46eb895ec6eb71bd169fabb807b4cbba?rik=t7W3xPkVzlis%2fQ&riu=http%3a%2f%2fi3.meishichina.com%2fattachment%2frecipe%2f2015%2f07%2f09%2fp800_201507091436447676693.jpg&ehk=Iu90aRzWxVoRXZsiZHwZc9p4IDxQ4YDcM2dJYHXyL9A%3d&risl=&pid=ImgRaw&r=0",
+      "time": "10分钟",
+      "desc": "素食经典凉菜，清爽解腻，制作简单。"
+    },
+    {
+      "name": "素炒豆芽",
+      "score": 3.9,
+      "img": "https://s3.cdn.xiangha.com/caipu/201607/0115/011557586949.jpg/NjAwX2MyXzQwMA",
+      "time": "10分钟",
+      "desc": "素食经典小菜，清淡爽口，营养丰富。"
+    },
+    {
+      "name": "素炒茄子",
+      "score": 4.1,
+      "img": "https://ts4.tc.mm.bing.net/th/id/OIP-C.8ZCto4fWoJLt1GNAc5g9wgHaE8?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "20分钟",
+      "desc": "素食经典，茄子软糯，口感丰富。"
+    },
+    {
+      "name": "素炒西兰花",
+      "score": 4.3,
+      "img": "https://s3.cdn.xiangha.com/caipu/201601/2719/271943006029.jpg/NjAwX2MxXzQwMA",
+      "time": "15分钟",
+      "desc": "素食经典，西兰花脆嫩，营养丰富。"
+    },
+    {
+      "name": "素炒豆腐",
+      "score": 4.2,
+      "img": "https://materials.cdn.bcebos.com/images/51319203/69a1a754a7c17a715a3e1612113fbfc9.jpeg",
+      "time": "20分钟",
+      "desc": "素食经典，豆腐嫩滑，口感丰富。"
+    }
+  ],
+  "甜点": [
+    {
+      "name": "提拉米苏",
+      "score": 4.7,
+      "img": "https://img95.699pic.com/photo/60011/8335.jpg_wh300.jpg!/fh/300/quality/90",
+      "time": "60分钟",
+      "desc": "带咖啡酒味儿的意大利甜点，口感细腻。"
+    },
+    {
+      "name": "巧克力蛋糕",
+      "score": 4.5,
+      "img": "https://img95.699pic.com/photo/60009/9215.jpg_wh860.jpg",
+      "time": "50分钟",
+      "desc": "浓郁的巧克力味道，香甜可口。"
+    },
+    {
+      "name": "芝士蛋糕",
+      "score": 4.6,
+      "img": "https://ts3.tc.mm.bing.net/th/id/OIP-C.qdQyvbyTw79Ftrq2BQgg0gHaE8?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "70分钟",
+      "desc": "口感细腻，奶香浓郁的经典甜点。"
+    },
+    {
+      "name": "慕斯蛋糕",
+      "score": 4.4,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.597f2071d592fffe117c936d1fb0362c?rik=wncFxSCHnP6gvQ&riu=http%3a%2f%2fn.sinaimg.cn%2fsinakd20200423ac%2f799%2fw2000h1199%2f20200423%2fdf51-isqivxh5273969.jpg&ehk=13WGE%2bYZ%2bTRfJ0XBbod6RTBnsBpjP1JoSNG8XKsoUXg%3d&risl=&pid=ImgRaw&r=0",
+      "time": "60分钟",
+      "desc": "口感轻盈，入口即化的法式甜点。"
+    },
+    {
+      "name": "马卡龙",
+      "score": 4.5,
+      "img": "https://img95.699pic.com/photo/50364/2051.jpg_wh860.jpg",
+      "time": "90分钟",
+      "desc": "法式经典小甜点，色彩缤纷，口感丰富。"
+    },
+    {
+      "name": "蛋挞",
+      "score": 4.4,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.cb0ba35f2b037531167933109d69b9b2?rik=V8nasIgzGE9zlw&riu=http%3a%2f%2fwww.sxxdf.cn%2fuploads%2fallimg%2f2004%2f1-2004140ZP91K.jpg&ehk=Rb9NtSLYuc9O2GQUeCan4M580xD7tPdC%2fFOZ5Yqn15s%3d&risl=&pid=ImgRaw&r=0",
+      "time": "50分钟",
+      "desc": "港式经典甜点，酥脆香甜，奶香浓郁。"
+    },
+    {
+      "name": "红豆沙",
+      "score": 4.2,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.89ddfa678cc85f552758ec5445c49c3f?rik=fUrgMYmf0pWUSA&riu=http%3a%2f%2fp3.ifengimg.com%2fa%2f2017_47%2f1dc5e4330be1a66.png&ehk=vaMEmnVZdXDijMAKMjoABVK0W%2bnXfzC%2blfsyuukMjaA%3d&risl=&pid=ImgRaw&r=0",
+      "time": "45分钟",
+      "desc": "传统中式甜品，香甜可口，营养丰富。"
+    },
+    {
+      "name": "双皮奶",
+      "score": 4.3,
+      "img": "https://n.sinaimg.cn/sinakd10118/92/w1080h612/20220315/c488-fa8dfe994a3006c8281c38486954640c.jpg",
+      "time": "50分钟",
+      "desc": "广式经典甜品，口感嫩滑，奶香浓郁。"
+    },
+    {
+      "name": "杨枝甘露",
+      "score": 4.4,
+      "img": "https://img95.699pic.com/photo/50170/9635.jpg_wh860.jpg",
+      "time": "30分钟",
+      "desc": "港式经典甜品，果香浓郁，口感丰富。"
+    },
+    {
+      "name": "冰皮月饼",
+      "score": 4.2,
+      "img": "https://tse4-mm.cn.bing.net/th/id/OIP-C.4D7LdNqXM-NW-U6iOnLCzQHaHa?w=182&h=182&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "70分钟",
+      "desc": "现代月饼经典，口感独特，制作精美。"
+    },
+    {
+      "name": "榴莲千层",
+      "score": 4.6,
+      "img": "https://tse3-mm.cn.bing.net/th/id/OIP-C.SFrJeUWSglOVbkUqjRtBUgHaE8?w=285&h=190&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "80分钟",
+      "desc": "东南亚风味甜点，层次丰富，口感独特。"
+    }
+  ],
+  "日韩料理": [
+    {
+      "name": "寿司拼盘",
+      "score": 4.5,
+      "img": "https://tse4-mm.cn.bing.net/th/id/OIP-C.ptR9V3iy0s6tp8FZLTJ4lAHaE7?w=262&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "60分钟",
+      "desc": "精选新鲜的海鲜和优质的寿司米，制作出色彩丰富、口感鲜美的寿司拼盘，是日料爱好者的最爱。"
+    },
+    {
+      "name": "韩式烤肉",
+      "score": 4.3,
+      "img": "https://img95.699pic.com/photo/60038/4939.jpg_wh860.jpg",
+      "time": "40分钟",
+      "desc": "以腌制的肉类为主，搭配各种蘸料和蔬菜。"
+    },
+    {
+      "name": "日式拉面",
+      "score": 4.4,
+      "img": "https://img95.699pic.com/photo/60036/0809.jpg_wh860.jpg",
+      "time": "45分钟",
+      "desc": "日式经典面食，汤汁浓郁，面条劲道。"
+    },
+    {
+      "name": "韩式拌饭",
+      "score": 4.2,
+      "img": "https://imgs.699pic.com/images/600/725/067.jpg!detail.v1",
+      "time": "30分钟",
+      "desc": "韩式经典主食，营养丰富，口感多样。"
+    },
+    {
+      "name": "味增汤",
+      "score": 4.0,
+      "img": "https://img95.699pic.com/photo/60085/1529.jpg_wh860.jpg",
+      "time": "20分钟",
+      "desc": "日式经典汤品，味道鲜美，营养丰富。"
+    },
+    {
+      "name": "章鱼小丸子",
+      "score": 4.3,
+      "img": "https://tse3-mm.cn.bing.net/th/id/OIP-C.iPmXUKuynxQiVNbzNmZbIQHaE7?w=286&h=191&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "35分钟",
+      "desc": "日式经典小吃，外酥内嫩，口感丰富。"
+    },
+    {
+      "name": "韩式冷面",
+      "score": 4.1,
+      "img": "https://tse1-mm.cn.bing.net/th/id/OIP-C.BQAVPBNwwQw6ie8EFHWbqgHaHa?w=180&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "25分钟",
+      "desc": "韩式经典冷食，清爽解腻，夏日首选。"
+    },
+    {
+      "name": "日式天妇罗",
+      "score": 4.2,
+      "img": "https://img95.699pic.com/photo/50172/1788.jpg_wh860.jpg",
+      "time": "40分钟",
+      "desc": "日式经典油炸食品，外酥内嫩，口感丰富。"
+    },
+    {
+      "name": "韩式泡菜汤",
+      "score": 4.0,
+      "img": "https://img95.699pic.com/photo/60090/9139.jpg_wh860.jpg",
+      "time": "30分钟",
+      "desc": "韩式经典汤品，酸辣开胃，营养丰富。"
+    },
+    {
+      "name": "日式煎饺",
+      "score": 4.3,
+      "img": "https://img95.699pic.com/photo/50247/7941.jpg_wh860.jpg",
+      "time": "25分钟",
+      "desc": "日式经典小吃，底部焦脆，上部软嫩。"
+    },
+    {
+      "name": "韩式紫菜包饭",
+      "score": 4.1,
+      "img": "https://ts2.tc.mm.bing.net/th/id/OIP-C.IlKkw6Z3zQ8q8GmdVAtykgHaHa?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "20分钟",
+      "desc": "韩式经典主食，制作简单，营养丰富。"
+    },
+    {
+      "name": "日式照烧鸡",
+      "score": 4.4,
+      "img": "https://ts2.tc.mm.bing.net/th/id/OIP-C.euK8fik3SfoJW3qZZEF0XAHaFi?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "35分钟",
+      "desc": "日式经典主菜，鸡肉鲜嫩，酱汁浓郁。"
+    },
+    {
+      "name": "韩式部队锅",
+      "score": 4.2,
+      "img": "https://ts2.tc.mm.bing.net/th/id/OIP-C.YIB3rT0UObvsp5uNcciXowHaF7?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "30分钟",
+      "desc": "韩式经典火锅，内容丰富，口感多样。"
+    }
+  ],
+  "东南亚菜": [
+    {
+      "name": "冬阴功汤",
+      "score": 4.4,
+      "img": "https://tse4-mm.cn.bing.net/th/id/OIP-C.oQhmP9d56MafVodxHR6ghAHaE7?w=299&h=199&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "35分钟",
+      "desc": "酸辣口味的泰国汤品，以鲜虾、蘑菇等为主要食材。"
+    },
+    {
+      "name": "咖喱鸡",
+      "score": 4.2,
+      "img": "https://tse4-mm.cn.bing.net/th/id/OIP-C.DldJFZKMP9zdXEXJaYmYAgHaE7?w=291&h=194&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "45分钟",
+      "desc": "用咖喱酱烹制的鸡肉菜肴，味道浓郁。"
+    },
+    {
+      "name": "泰式青木瓜沙拉",
+      "score": 4.3,
+      "img": "https://ts3.tc.mm.bing.net/th/id/OIP-C.P5dxEZtDIaXikfOaqkD65gHaFg?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "20分钟",
+      "desc": "泰式经典凉菜，酸辣爽口，开胃解腻。"
+    },
+    {
+      "name": "越南春卷",
+      "score": 4.1,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.9a9e8f1c08298e9cb1d7c5c15b6edbf5?rik=2TKo2x%2bTAJ4bQQ&riu=http%3a%2f%2fi2.chuimg.com%2fcf610884b04a11e6bc9d0242ac110002_1280w_854h.jpg%3fimageView2%2f2%2fw%2f660%2finterlace%2f1%2fq%2f90&ehk=VEmdI64JejzkImmIfqg9d%2fTvZo2tz6VI8Bg6gt0%2fXKc%3d&risl=&pid=ImgRaw&r=0",
+      "time": "25分钟",
+      "desc": "越南经典小吃，清淡爽口，营养丰富。"
+    },
+    {
+      "name": "新加坡辣椒蟹",
+      "score": 4.5,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.b60c4713b471b182906ead16c96cef6c?rik=F5FXFnK%2bdGjVBA&riu=http%3a%2f%2fn.sinaimg.cn%2fsinakd10113%2f226%2fw640h386%2f20200504%2f0e6c-isyparh7800139.jpg&ehk=fVNrL0s9rZ%2fgSrycU2EKrbpAgtESPf3uH0vG5rqAQb8%3d&risl=&pid=ImgRaw&r=0",
+      "time": "50分钟",
+      "desc": "新加坡国菜，螃蟹鲜美，酱汁浓郁。"
+    },
+    {
+      "name": "印尼炒饭",
+      "score": 4.2,
+      "img": "https://tr-osdcp.qunarzz.com/tr-osd-tr-manager/img/29c6a9e935e35f6b935d637c3c73c002.gif",
+      "time": "30分钟",
+      "desc": "印尼经典主食，内容丰富，口感多样。"
+    },
+    {
+      "name": "泰式芒果糯米饭",
+      "score": 4.4,
+      "img": "https://img95.699pic.com/photo/50523/5026.jpg_wh860.jpg",
+      "time": "40分钟",
+      "desc": "泰式经典甜点，香甜可口，口感丰富。"
+    },
+    {
+      "name": "马来西亚椰浆饭",
+      "score": 4.3,
+      "img": "https://photo-static-api.fotomore.com/creative/vcg/veer/612/veer-101415812.jpg",
+      "time": "45分钟",
+      "desc": "马来西亚经典主食，内容丰富，口感多样。"
+    },
+    {
+      "name": "泰式菠萝炒饭",
+      "score": 4.2,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.de30309098fabcae8fd722d5cce9f026?rik=Is6NPLzSvATXCA&riu=http%3a%2f%2fcp2.douguo.net%2fupload%2fcaiku%2fb%2fe%2f6%2fyuan_be48a996bdfe28c3327f5dd63d948db6.jpeg&ehk=RfAdPplY3v6%2fl2DlQGBjZWal0hOLCFLOUJ16eILdb3U%3d&risl=&pid=ImgRaw&r=0",
+      "time": "30分钟",
+      "desc": "泰式经典主食，酸甜可口，色彩丰富。"
+    },
+    {
+      "name": "越南河粉",
+      "score": 4.1,
+      "img": "https://ts3.tc.mm.bing.net/th/id/OIP-C.zj-Nx0j8cLRrGsXyCyYkAQHaFz?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "40分钟",
+      "desc": "越南经典主食，汤汁鲜美，面条劲道。"
+    },
+    {
+      "name": "泰式咖喱虾",
+      "score": 4.4,
+      "img": "https://ts4.tc.mm.bing.net/th/id/OIP-C.OQR2dEQ4AuxCx5YWmtKAVgHaGk?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "35分钟",
+      "desc": "泰式经典主菜，虾肉鲜嫩，咖喱浓郁。"
+    },
+    {
+      "name": "印尼沙爹",
+      "score": 4.3,
+      "img": "https://ts1.tc.mm.bing.net/th/id/OIP-C.3H8lOR72oUwoCXuDjxEllAHaFj?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "50分钟",
+      "desc": "印尼经典小吃，肉质鲜嫩，酱汁香浓。"
+    },
+    {
+      "name": "菲律宾阿斗波",
+      "score": 4.0,
+      "img": "https://img95.699pic.com/photo/30763/0329.jpg_wh860.jpg",
+      "time": "45分钟",
+      "desc": "菲律宾国菜，酸甜可口，风味独特。"
+    }
+  ],
+  "粤菜": [
+    {
+      "name": "白切鸡",
+      "score": 4.6,
+      "img": "https://tse3-mm.cn.bing.net/th/id/OIP-C.ZkLjwpe8M8N6FFoPuBuOiAHaE8?w=240&h=180&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3",
+      "time": "50分钟",
+      "desc": "保持了鸡肉的原汁原味，皮黄肉白，肥嫩鲜美。"
+    },
+    {
+      "name": "叉烧肉",
+      "score": 4.4,
+      "img": "https://img95.699pic.com/photo/50248/2551.jpg_wh860.jpg",
+      "time": "60分钟",
+      "desc": "肉质软嫩多汁、色泽鲜明、香味四溢。"
+    },
+    {
+      "name": "白灼虾",
+      "score": 4.5,
+      "img": "https://ts1.tc.mm.bing.net/th/id/OIP-C.auP1d0xncdArliNogwCZiwAAAA?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "20分钟",
+      "desc": "粤菜经典，虾肉鲜嫩，原汁原味。"
+    },
+    {
+      "name": "蒸蛋羹",
+      "score": 4.2,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.807f905ce91857a9a4482a1658b8a665?rik=Kl80UE3G6TqLOA&riu=http%3a%2f%2fi2.chuimg.com%2f722ad19a876411e6a9a10242ac110002_800w_450h.jpg%3fimageView2%2f2%2fw%2f660%2finterlace%2f1%2fq%2f90&ehk=lVErK4wYMKlLccBRTiCUEKTUIZ9H79kazTa0MXSwogs%3d&risl=&pid=ImgRaw&r=0",
+      "time": "15分钟",
+      "desc": "粤菜经典，口感嫩滑，营养丰富。"
+    },
+    {
+      "name": "豉汁蒸排骨",
+      "score": 4.4,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.369c0d3f745ae88656991cc23b3133aa?rik=aoL41Ah3C1TJQw&riu=http%3a%2f%2fseopic.699pic.com%2fphoto%2f50080%2f1038.jpg_wh1200.jpg&ehk=j%2fbINdTjv5EuYfJF%2bYJVne86trFZDCJv3ijXWH60omA%3d&risl=&pid=ImgRaw&r=0",
+      "time": "40分钟",
+      "desc": "粤菜经典，排骨香嫩，豉汁浓郁。"
+    },
+    {
+      "name": "蚝油生菜",
+      "score": 4.1,
+      "img": "https://cp1.douguo.com/upload/caiku/a/0/4/yuan_a0eb4b43a7efa50efc0a422f36522a54.jpg",
+      "time": "10分钟",
+      "desc": "粤菜经典，生菜脆嫩，蚝油香浓。"
+    },
+    {
+      "name": "老火汤",
+      "score": 4.3,
+      "img": "https://img95.699pic.com/photo/60027/1436.jpg_wh860.jpg",
+      "time": "120分钟",
+      "desc": "粤菜经典，汤汁浓郁，营养丰富。"
+    },
+    {
+      "name": "烧鹅",
+      "score": 4.6,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.bf0ba41b620fd01e5d2ddefc0f79f117?rik=GnufBRLOESTLow&riu=http%3a%2f%2fn.sinaimg.cn%2fsinacn16%2f214%2fw2048h1366%2f20181128%2f9183-hpinrya7067922.jpg&ehk=ZhwMh%2bWcugzCGpf7fRJAS%2b7fTuBP%2bevvVg4rBV8sojI%3d&risl=&pid=ImgRaw&r=0",
+      "time": "90分钟",
+      "desc": "粤菜经典，皮脆肉嫩，香味浓郁。"
+    },
+    {
+      "name": "虾饺",
+      "score": 4.5,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.cd7272e2d82d4ba24f2f0e15905d3a62?rik=z4m1mWW7xjDuVw&riu=http%3a%2f%2fn.sinaimg.cn%2fsinakd20201120ac%2f720%2fw885h635%2f20201120%2f9243-kefmpha9141094.png&ehk=r%2fA8zx2qRlzNgEf19yeppOEkfpzo2ppnj6C5pWHrmkI%3d&risl=&pid=ImgRaw&r=0",
+      "time": "50分钟",
+      "desc": "粤式点心经典，虾肉鲜嫩，皮薄透亮。"
+    },
+    {
+      "name": "烧卖",
+      "score": 4.4,
+      "img": "https://tse4-mm.cn.bing.net/th/id/OIP-C.v-IUvhSgdrcSjtUyr4B_EQHaE7?w=283&h=189&c=7&r=0&o=7&cb=ucfimg2&dpr=2&pid=1.7&rm=3&ucfimg=1",
+      "time": "45分钟",
+      "desc": "粤式点心经典，内容丰富，口感多样。"
+    },
+    {
+      "name": "煲仔饭",
+      "score": 4.4,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.b276cee4cd375c08ee79ff4bd799c252?rik=qIIJRuIPJVzedQ&riu=http%3a%2f%2fi2.chuimg.com%2f69a7ef74f86f45c5bfa23e9842cd4ccd_5307w_3648h.jpg%3fimageView2%2f2%2fw%2f660%2finterlace%2f1%2fq%2f90&ehk=OVy1%2ffIZK8%2fjhDbGtqoyTUPtuFc8teANztQJif8VVZA%3d&risl=&pid=ImgRaw&r=0",
+      "time": "35分钟",
+      "desc": "粤菜经典，米饭香糯，内容丰富。"
+    },
+    {
+      "name": "糖醋里脊",
+      "score": 4.2,
+      "img": "https://ts3.tc.mm.bing.net/th/id/OIP-C.mqsEjQKv7y-d1QAdiNlLFwHaE8?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "30分钟",
+      "desc": "粤菜经典，外酥内嫩，酸甜可口。"
+    }
+  ],
+  "家常菜": [
+    {
+      "name": "西红柿炒鸡蛋",
+      "score": 4.8,
+      "img": "https://img95.699pic.com/photo/50248/2563.jpg_wh860.jpg",
+      "time": "15分钟",
+      "desc": "常见的家常菜，口感酸甜可口。"
+    },
+    {
+      "name": "红烧肉",
+      "score": 4.5,
+      "img": "https://img95.699pic.com/photo/50248/2564.jpg_wh860.jpg",
+      "time": "90分钟",
+      "desc": "色泽红亮，肥而不腻。"
+    },
+    {
+      "name": "糖醋排骨",
+      "score": 4.4,
+      "img": "https://tse2-mm.cn.bing.net/th/id/OIP-C.VQPo3Hvh1c7DSqlonRKABgHaE7?w=278&h=185&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3",
+      "time": "60分钟",
+      "desc": "家常经典，酸甜可口，老少皆宜。"
+    },
+    {
+      "name": "鱼香茄子",
+      "score": 4.3,
+      "img": "https://materials.cdn.bcebos.com/images/67269519/d193d0f6c9969bd29e6ab462893241c0.jpeg",
+      "time": "30分钟",
+      "desc": "家常经典，茄子软糯，鱼香味浓。"
+    },
+    {
+      "name": "青椒肉丝",
+      "score": 4.2,
+      "img": "https://s3.cdn.xiangha.com/caipu/201705/0316/031645127935.jpg/NjAwX2MyXzQwMA",
+      "time": "20分钟",
+      "desc": "家常经典，肉丝嫩滑，青椒脆嫩。"
+    },
+    {
+      "name": "地三鲜",
+      "score": 4.1,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.29913ffabfafae55dffb5027c9a65ba5?rik=0clf0GzFYFqrPg&riu=http%3a%2f%2fseopic.699pic.com%2fphoto%2f50088%2f5086.jpg_wh1200.jpg&ehk=yW6IamJsCvxiigJp0u6v8%2biTUYFAA%2bebLwAEjPWQX3w%3d&risl=&pid=ImgRaw&r=0",
+      "time": "25分钟",
+      "desc": "东北家常菜，土豆茄子青椒，口感丰富。"
+    },
+    {
+      "name": "酸辣土豆丝",
+      "score": 4.0,
+      "img": "https://materials.cdn.bcebos.com/images/8437574/04e7a204d5f6aa646d3c77833de17c69.jpeg",
+      "time": "10分钟",
+      "desc": "家常经典，酸辣爽口，制作简单。"
+    },
+    {
+      "name": "蒜蓉空心菜",
+      "score": 3.9,
+      "img": "https://ts4.tc.mm.bing.net/th/id/OIP-C.lQzk3Y6MGuBcXcXfeOTWZQHaEx?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "time": "10分钟",
+      "desc": "家常经典，清淡爽口，营养丰富。"
+    },
+    {
+      "name": "冬瓜排骨汤",
+      "score": 4.3,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.45602b9c1b57416bbbb34fe11d5a278d?rik=N0FhMKAXEtnIkA&riu=http%3a%2f%2fn.sinaimg.cn%2fsinacn10110%2f27%2fw1000h627%2f20191031%2fa71c-ihqyuym7160423.jpg&ehk=TUfm4Y28rYiKw%2bzGIZ0LiMejI%2fAoOKhl5YfdXdQC98Y%3d&risl=&pid=ImgRaw&r=0",
+      "time": "90分钟",
+      "desc": "家常经典汤品，清淡营养，老少皆宜。"
+    },
+    {
+      "name": "可乐鸡翅",
+      "score": 4.4,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.3bd97dd9eebf20d16ee8f9fb1131b727?rik=M2k4krwbR4h0xQ&riu=http%3a%2f%2fcp1.douguo.net%2fupload%2fcaiku%2fb%2ff%2f7%2fyuan_bfe8ffb097aff9d92d52d4e78fed6537.jpg&ehk=1UjEEkZkbRY2sHj2p6apNPgH2VyO5OjokDs7eJRw8Hk%3d&risl=&pid=ImgRaw&r=0",
+      "time": "35分钟",
+      "desc": "家常经典，鸡翅香嫩，甜咸适口。"
+    },
+    {
+      "name": "宫保鸡丁",
+      "score": 4.3,
+      "img": "https://materials.cdn.bcebos.com/images/28792397/3f2695259ddbf891f560a13aa9630be2.jpeg",
+      "time": "25分钟",
+      "desc": "家常经典，鸡肉嫩滑，花生香脆。"
+    },
+    {
+      "name": "麻婆豆腐",
+      "score": 4.2,
+      "img": "https://cp1.douguo.com/upload/caiku/a/0/1/yuan_a004488cc6e9aed1aaaeb3b40c9facb1.jpeg",
+      "time": "20分钟",
+      "desc": "家常经典，豆腐嫩滑，麻辣鲜香。"
+    },
+    {
+      "name": "蒸蛋羹",
+      "score": 4.0,
+      "img": "https://ts1.tc.mm.bing.net/th/id/R-C.807f905ce91857a9a4482a1658b8a665?rik=Kl80UE3G6TqLOA&riu=http%3a%2f%2fi2.chuimg.com%2f722ad19a876411e6a9a10242ac110002_800w_450h.jpg%3fimageView2%2f2%2fw%2f660%2finterlace%2f1%2fq%2f90&ehk=lVErK4wYMKlLccBRTiCUEKTUIZ9H79kazTa0MXSwogs%3d&risl=&pid=ImgRaw&r=0",
+      "time": "15分钟",
+      "desc": "家常经典，口感嫩滑，营养丰富。"
+    }
+  ]
+}

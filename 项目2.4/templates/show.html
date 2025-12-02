@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美食天堂 - 发现全球美食</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+    <script>
+        // Tailwind 配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff0080',
+                        secondary: '#4cd964',
+                        accent: '#007aff',
+                        dark: '#1a1a1a',
+                        light: '#f5f5f7'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <script src="/static/userBehaviorPredictor.js"></script>
+    <script src="/static/show.js"></script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            .card-hover {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+
+            .tag-pill {
+                @apply inline-block px-3 py-1 rounded-full text-xs font-medium mr-2 mb-2;
+            }
+
+            .tag-pill-primary {
+                @apply bg-primary/10 text-primary;
+            }
+
+            .tag-pill-secondary {
+                @apply bg-secondary/10 text-secondary;
+            }
+
+            .tag-pill-accent {
+                @apply bg-accent/10 text-accent;
+            }
+
+            .tag-pill-dark {
+                @apply bg-dark/10 text-dark;
+            }
+
+            .tag-pill-selected {
+                @apply bg-primary text-white;
+            }
+
+            /* 自定义滑块样式 */
+            .custom-slider {
+                -webkit-appearance: none;
+                appearance: none;
+                height: 1px;
+                background: rgba(0,0,0,0.1);
+                outline: none;
+                margin: 10px 0;
+            }
+
+            .custom-slider::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #ff0080;
+                cursor: pointer;
+                box-shadow: 0 0 3px rgba(0,0,0,0.2);
+                transition: all 0.2s ease;
+            }
+
+            .custom-slider::-webkit-slider-thumb:hover {
+                transform: scale(1.2);
+                box-shadow: 0 0 5px rgba(0,0,0,0.3);
+            }
+
+            .custom-slider::-moz-range-thumb {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #ff0080;
+                cursor: pointer;
+                border: none;
+                box-shadow: 0 0 3px rgba(0,0,0,0.2);
+                transition: all 0.2s ease;
+            }
+
+            .custom-slider::-moz-range-thumb:hover {
+                transform: scale(1.2);
+                box-shadow: 0 0 5px rgba(0,0,0,0.3);
+            }
+
+            .custom-slider::-moz-range-track {
+                background: transparent;
+                border: none;
+            }
+
+            .nav-handle {
+                @apply cursor-move bg-primary/10 hover:bg-primary/20 p-2 rounded-t-lg flex justify-between items-center transition-colors;
+            }
+
+            .nav-link {
+                @apply flex items-center py-3 px-4 text-gray-800 hover:bg-primary/10 rounded-lg transition-all duration-200;
+            }
+
+            .nav-icon {
+                @apply w-6 h-6 mr-3 text-center text-primary;
+            }
+
+            .floating-nav {
+                @apply fixed bg-white rounded-lg shadow-xl z-50 transition-all duration-300 w-64;
+                transform-origin: top left;
+            }
+
+            .floating-nav.collapsed {
+                @apply w-12;
+            }
+
+            .floating-nav.dragging {
+                @apply opacity-90 cursor-move shadow-2xl;
+            }
+
+            .hot-tag {
+                @apply animate-pulse;
+            }
+
+            /* 推荐菜品卡片样式 */
+            .dish-card {
+                @apply bg-white rounded-xl shadow-md overflow-hidden card-hover;
+            }
+
+            .dish-img-container {
+                @apply w-full h-48 overflow-hidden;
+            }
+
+            .dish-img {
+                @apply w-full h-full object-cover transition-opacity duration-300;
+            }
+
+            .loading-state {
+                @apply py-10 text-center text-gray-500;
+            }
+
+            .no-recommend {
+                @apply py-10 text-center text-gray-500;
+            }
+
+            /* 右键菜单样式 */
+            .context-menu {
+                position: absolute;
+                z-index: 80;
+                background: white;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+                padding: 8px 12px;
+                display: none;
+                min-width: 120px;
+            }
+            .context-menu button {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                width: 100%;
+                padding: 8px 10px;
+                border-radius: 6px;
+                color: #ff0080;
+            }
+            .context-menu button:hover {
+                background: #ff00801a;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-light text-dark overflow-x-hidden">
+<!-- 可移动悬浮导航条 -->
+<div id="floating-nav" class="floating-nav">
+    <div id="nav-handle" class="nav-handle">
+        <h3 class="font-medium text-primary">美食导航</h3>
+        <button id="toggle-nav" class="text-primary hover:text-primary/80 transition-colors">
+            <i class="fa fa-chevron-left"></i>
+        </button>
+    </div>
+
+    <div id="nav-content" class="p-3">
+        <nav>
+            <ul class="space-y-1">
+                <li><a href="#hero" class="nav-link"><i class="fa fa-home nav-icon"></i><span>首页</span></a></li>
+                <li><a href="#radar-chart-section" class="nav-link"><i class="fa fa-pie-chart nav-icon"></i><span>菜系推荐雷达图</span></a></li>
+                <li><a href="#weight-adjustment" class="nav-link"><i class="fa fa-sliders nav-icon"></i><span>调整菜系推荐权重</span></a></li>
+                <li><a href="#categories" class="nav-link"><i class="fa fa-list nav-icon"></i><span>菜品推荐列表</span></a></li>
+                <li><a href="#dish-ranking" class="nav-link"><i class="fa fa-trophy nav-icon"></i><span>菜品排行榜</span></a></li>
+                <li><a href="#liked-dishes" class="nav-link"><i class="fa fa-heart nav-icon"></i><span>我的喜欢</span></a></li>
+                <li><a href="#rejected-dishes-section" class="nav-link"><i class="fa fa-thumbs-down nav-icon"></i><span>已拒绝菜品</span></a></li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<!-- 顶部导航条 -->
+<nav id="top-nav" class="bg-white shadow-md fixed top-0 left-0 right-0 z-40">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <h1 class="text-xl font-bold text-primary">美食天堂</h1>
+        <div class="flex items-center">
+            <input type="text" id="search-input" placeholder="搜索菜品" class="bg-white/10 backdrop-blur-sm hover:bg-white/20 text-gray-700 border border-gray-300 px-4 py-2 rounded-full text-sm font-medium transition-all mr-2">
+            <button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-full text-sm font-medium transition-all transform hover:scale-105">
+                <i class="fa fa-search mr-1"></i> 搜索
+            </button>
+            <button id="logout-btn" class="ml-4 bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded-full text-sm font-medium transition-all">
+                <i class="fa fa-sign-out mr-1"></i> 登出
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div id="mainContent" class="pt-16 pb-20">
+    <!-- 英雄区域 -->
+    <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/id/1080/1920/1080" alt="美食背景" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/50"></div>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold text-white mb-6 leading-tight">
+                探索世界<span class="text-primary">美食</span>的无限可能
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 mb-8 max-w-2xl mx-auto">
+                从家常便饭到米其林级别的料理，我们提供详细的食谱和烹饪技巧，让你轻松成为厨房达人
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full text-lg font-medium transition-all transform hover:scale-105">
+                    <i class="fa fa-search mr-2"></i> 搜索食谱
+                </button>
+                <button class="bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white border border-white/30 px-8 py-3 rounded-full text-lg font-medium transition-all">
+                    <i class="fa fa-play-circle mr-2"></i> 观看烹饪视频
+                </button>
+            </div>
+
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <a href="#categories" class="text-white/80 hover:text-white">
+                    <i class="fa fa-angle-down text-3xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 权重调整区域 -->
+    <section id="weight-adjustment" class="py-20 bg-white hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold mb-4">调整菜系推荐权重</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">通过滑动条调整各菜系的推荐权重（实时同步到您的账号）</p>
+            </div>
+
+            <div id="weights-container" class="flex flex-row flex-wrap justify-center gap-8 px-4 py-6">
+                <!-- 权重控制滑块将动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 雷达图区域 -->
+    <section id="radar-chart-section" class="py-20 bg-white hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold mb-4">菜系权重雷达图</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">直观展示各菜系的推荐权重</p>
+            </div>
+            <div class="mx-auto w-1/2">
+                <canvas id="radar-chart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- 菜品推荐列表区域（改回三列布局） -->
+    <section id="categories" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold mb-4">菜品推荐列表</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">根据您的口味偏好和行为数据智能推荐</p>
+            </div>
+
+            <!-- 推荐系统主容器（三列布局） -->
+            <div id="recommendation-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 推荐菜品将由JS动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 菜品排行榜区域 -->
+    <section id="dish-ranking" class="py-20 bg-white hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold mb-4">菜品人气排行榜</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">基于所有用户点击和查看时长的综合排行Top10</p>
+            </div>
+
+            <div class="w-full h-80 mb-12">
+                <canvas id="ranking-chart"></canvas>
+            </div>
+
+            <div id="dish-ranking-list" class="max-w-6xl mx-auto">
+                <!-- 排行菜品会动态插入此处 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 我的喜欢区域 -->
+    <section id="liked-dishes" class="py-20 bg-white hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold mb-4">我的喜欢</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">您喜欢的菜品列表</p>
+            </div>
+
+            <div id="liked-dishes-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 喜欢的菜品将动态插入此处 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 已拒绝菜品区域 -->
+    <section id="rejected-dishes-section" class="py-20 bg-white hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold mb-4">已拒绝菜品</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">您标记为不感兴趣的菜品，可随时恢复</p>
+            </div>
+
+            <div id="rejected-dishes-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 已拒绝菜品将动态插入此处 -->
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- 右键不感兴趣菜单 -->
+<div id="dislike-menu" class="context-menu">
+    <button id="dislike-menu-btn" class="text-sm font-medium">
+        <i class="fa fa-thumbs-down"></i>
+        不感兴趣
+    </button>
+</div>
+
+</body>
+</html>

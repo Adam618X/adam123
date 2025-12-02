@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>管理员控制台 - 相似用户管理</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',
+                        admin: '#3B82F6',
+                        similar: '#10B981',
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .table-border {
+                @apply border border-gray-200;
+            }
+            .table-cell {
+                @apply p-3 border-b border-gray-200;
+            }
+            .user-item {
+                @apply p-3 border rounded cursor-pointer transition-all duration-200;
+            }
+            .user-item:hover {
+                @apply border-primary bg-primary/5;
+            }
+            .admin-item {
+                @apply border-admin bg-admin/5;
+            }
+            .admin-label {
+                @apply inline-block px-2 py-0.5 text-xs rounded bg-admin/10 text-admin font-medium ml-2;
+            }
+            .tab-active {
+                @apply border-b-2 border-admin text-admin font-medium;
+            }
+            .logout-loading {
+                @apply opacity-70 cursor-not-allowed;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+<div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-2xl font-bold text-primary">管理员控制台</h1>
+        <a id="logoutBtn" href="javascript:;" class="text-red-500 hover:underline transition-colors">登出</a>
+    </div>
+
+    <!-- 标签页导航 -->
+    <div class="mb-6 border-b border-gray-200">
+        <button id="tab-user-list" class="px-4 py-2 mr-2 transition-colors hover:text-admin">用户专属数据库数据</button>
+        <button id="tab-user-db" class="px-4 py-2 mr-2 transition-colors hover:text-admin">用户基础数据（user表）</button>
+        <button id="tab-similar-users" class="tab-active px-4 py-2 mr-2 transition-colors">所有相似用户ID列表</button>
+    </div>
+
+    <!-- 标签内容区域 -->
+    <div class="tab-content">
+        <!-- 1. 用户专属数据库数据区域 -->
+        <div id="content-user-list" class="hidden flex flex-col lg:flex-row gap-8">
+            <div class="w-full lg:w-1/4 bg-white p-4 rounded-lg shadow max-h-[600px] overflow-y-auto">
+                <h2 class="text-lg font-semibold mb-4 text-gray-800">所有用户</h2>
+                <div id="loading-users" class="text-center text-gray-500 py-4">加载中...</div>
+                <div id="empty-users" class="text-center text-gray-500 py-4 hidden">暂无用户数据</div>
+                <div id="user-list" class="space-y-2 hidden"></div>
+            </div>
+
+            <div class="w-full lg:w-3/4 bg-white p-4 rounded-lg shadow">
+                <h2 class="text-lg font-semibold mb-4 text-gray-800" id="user-data-title">请选择用户查看专属数据库数据</h2>
+                <div id="loading-dishes" class="text-center text-gray-500 py-8 hidden">加载用户数据中...</div>
+                <div id="empty-dishes" class="text-center text-gray-500 py-8 hidden">该用户暂无菜品数据</div>
+                <div id="user-dish-data" class="hidden overflow-x-auto">
+                    <table class="w-full table-border rounded-lg">
+                        <thead>
+                        <tr class="bg-gray-50">
+                            <th class="table-cell text-left font-semibold">菜品名称</th>
+                            <th class="table-cell text-center font-semibold">总点击次数</th>
+                            <th class="table-cell text-center font-semibold">总查看时长（秒）</th>
+                            <th class="table-cell text-center font-semibold">最新操作时间</th>
+                        </tr>
+                        </thead>
+                        <tbody id="dish-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 用户基础数据（user表）区域 -->
+        <div id="content-user-db" class="hidden bg-white p-4 rounded-lg shadow">
+            <h2 class="text-lg font-semibold mb-4 text-gray-800">用户基础数据（user表）</h2>
+            <div id="loading-user-db" class="text-center text-gray-500 py-8">加载中...</div>
+            <div id="empty-user-db" class="text-center text-gray-500 py-8 hidden">暂无用户数据</div>
+            <div id="user-db-data" class="hidden overflow-x-auto">
+                <table class="w-full table-border rounded-lg">
+                    <thead>
+                    <tr class="bg-gray-50">
+                        <th class="table-cell text-center font-semibold">ID</th>
+                        <th class="table-cell text-center font-semibold">用户名</th>
+                        <th class="table-cell text-center font-semibold">角色</th>
+                        <th class="table-cell text-center font-semibold">专属数据库</th>
+                        <th class="table-cell text-center font-semibold">手机号后四位</th>
+                        <th class="table-cell text-center font-semibold">手机归属地</th>
+                        <th class="table-cell text-center font-semibold">职业</th>
+                        <th class="table-cell text-center font-semibold">注册时间</th>
+                    </tr>
+                    </thead>
+                    <tbody id="user-db-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3. 相似用户ID列表区域（核心展示） -->
+        <div id="content-similar-users" class="bg-white p-4 rounded-lg shadow">
+            <h2 class="text-lg font-semibold mb-4 text-gray-800">所有用户的相似用户ID列表</h2>
+            <div class="flex justify-between items-center mb-4">
+                <p class="text-sm text-gray-500">展示每个用户的所有相似用户ID（去重后）</p>
+                <button onclick="loadSimilarUsersData()" class="text-sm text-similar hover:underline">
+                    刷新数据
+                </button>
+            </div>
+            <div id="loading-similar-data" class="text-center text-gray-500 py-8">加载中...</div>
+            <div id="empty-similar-data" class="text-center text-gray-500 py-8 hidden">暂无相似用户数据</div>
+            <div id="similar-users-table" class="hidden overflow-x-auto">
+                <table class="w-full table-border rounded-lg">
+                    <thead>
+                    <tr class="bg-gray-50">
+                        <th class="table-cell text-center font-semibold w-1/10">用户ID</th>
+                        <th class="table-cell text-center font-semibold w-1/10">用户名</th>
+                        <th class="table-cell text-center font-semibold w-1/10">手机号后四位</th>
+                        <th class="table-cell text-center font-semibold w-1/10">手机归属地</th>
+                        <th class="table-cell text-center font-semibold w-4/10">所有相似用户ID</th>
+                        <th class="table-cell text-center font-semibold w-1/10">相似用户总数</th>
+                    </tr>
+                    </thead>
+                    <tbody id="similar-users-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 页面初始化
+    window.onload = async () => {
+        initTabs();
+        loadSimilarUsersData(); // 优先加载相似用户ID列表
+        initLogout();
+    };
+
+    /**
+     * 标签页切换逻辑
+     */
+    function initTabs() {
+        const tabUserList = document.getElementById('tab-user-list');
+        const tabUserDb = document.getElementById('tab-user-db');
+        const tabSimilarUsers = document.getElementById('tab-similar-users');
+        const contentUserList = document.getElementById('content-user-list');
+        const contentUserDb = document.getElementById('content-user-db');
+        const contentSimilarUsers = document.getElementById('content-similar-users');
+
+        tabUserList.addEventListener('click', () => {
+            tabUserList.classList.add('tab-active');
+            tabUserDb.classList.remove('tab-active');
+            tabSimilarUsers.classList.remove('tab-active');
+            contentUserList.classList.remove('hidden');
+            contentUserDb.classList.add('hidden');
+            contentSimilarUsers.classList.add('hidden');
+            loadUserList(); // 切换时加载用户列表
+        });
+
+        tabUserDb.addEventListener('click', () => {
+            tabUserDb.classList.add('tab-active');
+            tabUserList.classList.remove('tab-active');
+            tabSimilarUsers.classList.remove('tab-active');
+            contentUserDb.classList.remove('hidden');
+            contentUserList.classList.add('hidden');
+            contentSimilarUsers.classList.add('hidden');
+            loadUserDbData(); // 切换时加载user表数据
+        });
+
+        tabSimilarUsers.addEventListener('click', () => {
+            tabSimilarUsers.classList.add('tab-active');
+            tabUserList.classList.remove('tab-active');
+            tabUserDb.classList.remove('tab-active');
+            contentSimilarUsers.classList.remove('hidden');
+            contentUserList.classList.add('hidden');
+            contentUserDb.classList.add('hidden');
+            loadSimilarUsersData(); // 切换时刷新相似用户数据
+        });
+    }
+
+    /**
+     * 登出功能
+     */
+    function initLogout() {
+        const logoutBtn = document.getElementById('logoutBtn');
+        const logoutApi = '/api/logout';
+        const loginPageUrl = '/';
+
+        logoutBtn.addEventListener('click', async () => {
+            logoutBtn.textContent = '登出中...';
+            logoutBtn.classList.add('logout-loading');
+
+            try {
+                await fetch(logoutApi, {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                window.location.href = loginPageUrl;
+            } catch (error) {
+                alert('登出失败，将跳转到登录页');
+                window.location.href = loginPageUrl;
+            }
+        });
+    }
+
+    /**
+     * 加载用户列表（恢复电话号码后四位和归属地、职业）
+     */
+    async function loadUserList() {
+        const loadingEl = document.getElementById('loading-users');
+        const emptyEl = document.getElementById('empty-users');
+        const listEl = document.getElementById('user-list');
+
+        try {
+            const res = await fetch('/admin/get_all_users');
+            if (!res.ok) throw new Error(`请求失败：${res.status} ${res.statusText}`);
+            const data = await res.json();
+            loadingEl.classList.add('hidden');
+
+            if (data.status === 'success' && data.user_count === 0) {
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            const sortedUsers = data.users.sort((a, b) => a.id - b.id);
+            listEl.classList.remove('hidden');
+            listEl.innerHTML = ''; // 清空列表
+
+            sortedUsers.forEach(user => {
+                // 提取电话号码后四位和归属地
+                const phone = user.phone || '';
+                const lastFour = phone.length >= 4 ? phone.slice(-4) : '未填写';
+                const phoneCity = user.phone_city || '未知';
+                const occupation = user.occupation || '未知'; // 修改：profession → occupation
+
+                const userItem = document.createElement('div');
+                userItem.className = `user-item ${user.role === 'admin' ? 'admin-item' : ''}`;
+                userItem.innerHTML = `
+                    <div class="font-medium">
+                        ${user.user_name}
+                        ${user.role === 'admin' ? '<span class="admin-label">管理员</span>' : ''}
+                    </div>
+                    <div class="text-xs mt-1 text-gray-500">
+                        ID：${user.id} | 手机号后四位：${lastFour}
+                    </div>
+                    <div class="text-xs text-gray-500">
+                        手机归属地：${phoneCity} | 职业：${occupation} | 注册时间：${user.created_at}
+                    </div>
+                `;
+                userItem.onclick = () => loadUserData(user.id, user.user_name);
+                listEl.appendChild(userItem);
+            });
+        } catch (err) {
+            loadingEl.classList.add('hidden');
+            emptyEl.classList.remove('hidden');
+            emptyEl.textContent = `加载失败：${err.message}`;
+            console.error('获取用户列表错误：', err);
+        }
+    }
+
+    /**
+     * 加载用户专属数据库数据（添加职业展示）
+     */
+    async function loadUserData(userId, userName) {
+        const titleEl = document.getElementById('user-data-title');
+        const loadingEl = document.getElementById('loading-dishes');
+        const emptyEl = document.getElementById('empty-dishes');
+        const dataEl = document.getElementById('user-dish-data');
+        const tableBodyEl = document.getElementById('dish-table-body');
+
+        loadingEl.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+        dataEl.classList.add('hidden');
+        tableBodyEl.innerHTML = '';
+
+        try {
+            const res = await fetch(`/admin/get_user_dish/${userId}`);
+            const data = await res.json();
+            loadingEl.classList.add('hidden');
+
+            if (data.status === 'success') {
+                // 展示用户的手机号后四位和职业
+                titleEl.innerHTML = `
+                    用户 ${userName}（ID: ${userId}）的专属数据库数据
+                    <div class="text-sm text-gray-500 mt-1">
+                        手机号后四位：${data.target_user.phone_last_four || '未填写'} | 职业：${data.target_user.occupation || '未知'}
+                    </div>
+                `; // 修改：profession → occupation
+
+                if (data.dish_count === 0) {
+                    emptyEl.classList.remove('hidden');
+                    return;
+                }
+
+                dataEl.classList.remove('hidden');
+                data.dish_data.forEach(dish => {
+                    const row = document.createElement('tr');
+                    row.className = tableBodyEl.children.length % 2 === 0 ? 'bg-white' : 'bg-gray-50';
+                    row.innerHTML = `
+                        <td class="table-cell">${dish.dish_name || '未知菜品'}</td>
+                        <td class="table-cell text-center">${dish.total_click || 0}</td>
+                        <td class="table-cell text-center">${dish.total_view_time.toFixed(2)}</td>
+                        <td class="table-cell text-center">${dish.created_at || '未知时间'}</td>
+                    `;
+                    tableBodyEl.appendChild(row);
+                });
+            } else {
+                emptyEl.classList.remove('hidden');
+                emptyEl.textContent = data.message || '加载失败';
+            }
+        } catch (err) {
+            loadingEl.classList.add('hidden');
+            emptyEl.classList.remove('hidden');
+            emptyEl.textContent = `加载失败：${err.message}`;
+            console.error('获取用户菜品数据错误：', err);
+        }
+    }
+
+    /**
+     * 加载用户基础数据（添加职业列）
+     */
+    async function loadUserDbData() {
+        const loadingEl = document.getElementById('loading-user-db');
+        const emptyEl = document.getElementById('empty-user-db');
+        const dataEl = document.getElementById('user-db-data');
+        const tableBodyEl = document.getElementById('user-db-table-body');
+
+        loadingEl.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+        dataEl.classList.add('hidden');
+        tableBodyEl.innerHTML = '';
+
+        try {
+            const res = await fetch('/admin/get_user_table');
+            if (!res.ok) throw new Error(`请求失败：${res.status} ${res.statusText}`);
+            const data = await res.json();
+            loadingEl.classList.add('hidden');
+
+            if (data.status === 'success' && data.user_count === 0) {
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            const sortedUsers = data.users.sort((a, b) => a.id - b.id);
+            dataEl.classList.remove('hidden');
+
+            sortedUsers.forEach(user => {
+                // 提取电话号码后四位和归属地
+                const phone = user.phone || '';
+                const lastFour = phone.length >= 4 ? phone.slice(-4) : '-';
+                const phoneCity = user.phone_city || '未知';
+                const occupation = user.occupation || '未知'; // 修改：profession → occupation
+
+                const row = document.createElement('tr');
+                row.className = tableBodyEl.children.length % 2 === 0 ? 'bg-white' : 'bg-gray-50';
+                row.innerHTML = `
+                    <td class="table-cell text-center">${user.id}</td>
+                    <td class="table-cell text-center">${user.user_name}</td>
+                    <td class="table-cell text-center">
+                        <span class="${user.role === 'admin' ? 'text-admin font-medium' : 'text-gray-700'}">
+                            ${user.role === 'admin' ? '管理员' : '普通用户'}
+                        </span>
+                    </td>
+                    <td class="table-cell text-center">${user.db_name || '无'}</td>
+                    <td class="table-cell text-center">${lastFour}</td>
+                    <td class="table-cell text-center">${phoneCity}</td>
+                    <td class="table-cell text-center">${occupation}</td>
+                    <td class="table-cell text-center">${user.created_at}</td>
+                `;
+                tableBodyEl.appendChild(row);
+            });
+        } catch (err) {
+            loadingEl.classList.add('hidden');
+            emptyEl.classList.remove('hidden');
+            emptyEl.textContent = `加载失败：${err.message}`;
+            console.error('获取user表数据错误：', err);
+        }
+    }
+
+    /**
+     * 加载所有用户的相似用户ID列表（移除职业展示）
+     */
+    async function loadSimilarUsersData() {
+        const loadingEl = document.getElementById('loading-similar-data');
+        const emptyEl = document.getElementById('empty-similar-data');
+        const tableBodyEl = document.getElementById('similar-users-body');
+        const tableEl = document.getElementById('similar-users-table');
+
+        // 重置状态
+        loadingEl.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+        tableBodyEl.innerHTML = '';
+        tableEl.classList.add('hidden');
+
+        try {
+            // 请求后端接口获取聚合后的相似用户数据
+            const res = await fetch('/admin/get_all_similar_users');
+            if (!res.ok) throw new Error(`请求失败：${res.status} ${res.statusText}`);
+            const data = await res.json();
+
+            loadingEl.classList.add('hidden');
+
+            // 处理空数据
+            if (data.status === 'success' && data.aggregated_users.length === 0) {
+                emptyEl.classList.remove('hidden');
+                emptyEl.textContent = '暂无相似用户数据';
+                return;
+            }
+
+            // 渲染表格（移除职业列）
+            tableEl.classList.remove('hidden');
+            data.aggregated_users.forEach(user => {
+                const row = document.createElement('tr');
+                row.className = tableBodyEl.children.length % 2 === 0 ? 'bg-white' : 'bg-gray-50';
+                row.innerHTML = `
+                    <td class="table-cell text-center font-medium">${user.user_id}</td>
+                    <td class="table-cell text-center">${user.user_name}</td>
+                    <td class="table-cell text-center">${user.phone_last_four || '-'}</td>
+                    <td class="table-cell text-center">${user.phone_city || '未知'}</td>
+                    <td class="table-cell text-center">${user.similar_ids.join(', ') || '-'}</td>
+                    <td class="table-cell text-center font-medium text-similar">${user.similar_count}</td>
+                `;
+                tableBodyEl.appendChild(row);
+            });
+        } catch (err) {
+            loadingEl.classList.add('hidden');
+            emptyEl.classList.remove('hidden');
+            emptyEl.textContent = `加载失败：${err.message}`;
+            console.error('获取相似用户ID列表错误：', err);
+        }
+    }
+</script>
+</body>
+</html>

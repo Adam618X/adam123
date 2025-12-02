@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>欢迎使用本项目</title>
+    <link rel="shortcut icon" href="#"/>
+</head>
+<style>
+    body {
+        background-image: url('static/test1.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center center;
+        min-height: 100vh; /* 确保背景占满屏幕 */
+        margin: 0; /* 移除默认margin */
+    }
+    .name {
+        margin-top: 250px;
+        margin-left: 1200px;
+        display: flex;
+        gap: 5px;
+    }
+    .name1 {
+        width: 200px;
+        height: 20px;
+        background: white;
+        border-radius: 5px;
+        border: 1px solid white;
+        outline: none;
+        color: gray;
+        padding: 5px; /* 增加内边距，输入更舒适 */
+    }
+    .password {
+        margin-top: 30px;
+        margin-left: 1200px;
+        display: flex;
+        gap: 19px;
+    }
+    .password1 {
+        width: 200px;
+        height: 20px;
+        border-radius: 5px;
+        border: 1px solid white;
+        outline: none;
+        color: gray;
+        background: white;
+        padding: 5px; /* 增加内边距 */
+    }
+    .submit {
+        width: 100px;
+        height: 30px; /* 增加高度，与输入框匹配 */
+        margin-top: 40px;
+        margin-left: 1260px;
+        background: linear-gradient(to right, #00FFFF, #FF66B2);
+        text-align: center;
+        border: 1px solid white;
+        cursor: pointer; /* 鼠标悬停显示指针 */
+    }
+    .welcome {
+        font-size: 50px;
+        text-align: center;
+        margin-top: 50px; /* 调整位置 */
+    }
+    .register {
+        margin-top: 20px; /* 调整位置，避免超出屏幕 */
+        margin-left: 1400px;
+    }
+</style>
+<body>
+<p class="welcome">登录界面</p>
+<div class="background">
+    <!-- 登录表单 -->
+    <form id="form1"> <!-- 移除action，由JS控制提交 -->
+        <div class="name">
+            <label>用户名：</label>
+            <input class="name1" type="text" placeholder="请输入用户名" name="username" required>
+        </div>
+        <div class="password">
+            <label>密码：</label>
+            <input class="password1" type="password" placeholder="请输入密码" name="password" required>
+        </div>
+        <div>
+            <input class="submit" type="submit" value="登录">
+        </div>
+    </form>
+    <!-- 注册链接 -->
+    <div class="register">
+        没有用户，请<a href="/register_page">点击这里</a>
+    </div>
+</div>
+
+<script>
+    // 表单提交事件处理（登录 + 存储用户名）
+    document.getElementById('form1').addEventListener('submit', function(e) {
+        e.preventDefault(); // 阻止表单默认提交
+
+        // 1. 获取表单数据
+        const username = document.querySelector('input[name="username"]').value.trim();
+        const password = document.querySelector('input[name="password"]').value.trim();
+
+        // 2. 发送登录请求到后端
+        const loginFormData = new FormData();
+        loginFormData.append('username', username);
+        loginFormData.append('password', password);
+
+        fetch('http://10.20.233.161:5000/login', {
+            method: 'POST',
+            body: loginFormData,
+            credentials: 'include' // 维持登录状态（Cookie）
+        })
+            .then(response => {
+                if (response.ok) {
+                    // 登录成功：存储用户名到localStorage（关键）
+                    localStorage.setItem('currentUsername', username);
+                    // 携带用户名跳转至美食页面（双重保障）
+                    window.location.href = `/next_page?username=${encodeURIComponent(username)}`;
+                } else {
+                    // 解析错误信息
+                    return response.json().then(err => { throw new Error(err.message || '登录失败'); });
+                }
+            })
+            .catch(error => {
+                console.error('登录请求失败:', error);
+                alert(error.message || '登录失败，请检查用户名或密码！');
+            });
+
+    });
+</script>
+</body>
+</html>

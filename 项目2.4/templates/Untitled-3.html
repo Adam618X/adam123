@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美食天地 - 登录 & 注册</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* 优化点1: 使用更温暖、更有食欲的背景渐变 */
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 50%, #ffcc80 100%); 
+            overflow: auto;
+            color: #333;
+        }
+        .container {
+            background: #ffffff;
+            /* 优化点2: 增大圆角，提升精致度 */
+            border-radius: 18px; 
+            padding: 40px;
+            /* 优化点3: 增加更柔和的阴影和微弱的边框描边，使容器更立体 */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1),
+                        0 0 0 2px rgba(255, 87, 34, 0.1); 
+            width: 400px;
+            text-align: center;
+            position: relative; 
+            overflow: hidden; 
+        }
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee; 
+            position: relative;
+        }
+        .tab {
+            cursor: pointer;
+            padding: 12px 20px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #757575; 
+            transition: color 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .tab.active {
+            color: #ff5722; 
+            font-weight: bold;
+        }
+        /* 滑动下划线动画 */
+        .tabs::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            height: 2px;
+            background-color: #ff5722;
+            width: 50%; 
+            transition: transform 0.3s ease;
+        }
+        .tabs.show-register::after {
+            transform: translateX(100%);
+        }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px; 
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-size: 14px;
+        }
+        input:focus {
+            border-color: #ffab91; 
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.1); 
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #ff5722, #ff8a65); 
+            color: white;
+            border: none;
+            border-radius: 8px; 
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.1s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(255, 87, 34, 0.2);
+        }
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(255, 87, 34, 0.3);
+            background: linear-gradient(to right, #f4511e, #ff7043);
+        }
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(255, 87, 34, 0.2);
+        }
+        .form-toggle {
+            display: none;
+        }
+        .link {
+            display: block;
+            margin-top: 15px;
+            color: #ff5722;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+        .link:hover {
+            color: #e64a19; 
+            text-decoration: underline;
+        }
+        .verify-container {
+            display: flex;
+            gap: 10px;
+        }
+        .verify-btn {
+            width: 35%;
+            margin-top: 10px;
+            padding: 12px 0;
+            font-size: 13px;
+            background: #fff;
+            color: #ff5722;
+            border: 1px solid #ff5722;
+            box-shadow: none;
+        }
+        .verify-btn:hover {
+            background: #fff3e0;
+            color: #e64a19;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* [新增] 兴趣标签选择区域样式 */
+        .tags-section {
+            text-align: left;
+            margin: 10px 0;
+        }
+        .tags-title {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            max-height: 100px;
+            overflow-y: auto;
+            padding: 5px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+        .tag-checkbox { display: none; }
+        .tag-label {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #f5f5f5;
+            color: #666;
+            border-radius: 12px;
+            font-size: 11px;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+            transition: all 0.2s;
+        }
+        .tag-checkbox:checked + .tag-label {
+            background: #ff5722;
+            color: white;
+            border-color: #ff5722;
+            box-shadow: 0 2px 4px rgba(255,87,34,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="color: #ff5722; margin-bottom: 20px; font-weight: 700;">美食天地</h2>
+        <div class="tabs" id="tabsContainer">
+            <div class="tab active" id="loginTab">登录</div>
+            <div class="tab" id="registerTab">注册</div>
+        </div>
+
+        <form id="loginForm">
+            <input type="text" id="loginUsername" placeholder="用户名/手机号" required>
+            <input type="password" id="loginPassword" placeholder="密码" required>
+            <button type="submit">立即登录</button>
+            <a href="#" class="link" id="forgotPasswordLink">忘记密码？</a>
+        </form>
+
+        <form id="registerForm" class="form-toggle">
+            <input type="text" id="registerUsername" placeholder="设置用户名" required>
+            <input type="password" id="registerPassword" placeholder="设置密码 (6位以上)" required>
+            
+            <div class="verify-container">
+                <input type="text" id="registerPhone" placeholder="11位手机号" required>
+                <button type="button" class="verify-btn" id="sendCodeBtn">获取验证码</button>
+            </div>
+            <input type="text" id="registerCode" placeholder="输入验证码" required>
+            
+            <div class="verify-container">
+                 <input type="text" id="registerAge" placeholder="年龄 (如: 90后)" style="width: 48%">
+                 <input type="text" id="registerSex" placeholder="性别" style="width: 48%">
+            </div>
+            <input type="text" id="registerPlace" placeholder="所在地 (如: 北京)">
+            <input type="text" id="registerJob" placeholder="职业 (选填)">
+
+            <div class="tags-section">
+                <div class="tags-title">选择您的兴趣 (用于AI精准推荐)</div>
+                <div id="tagsContainer" class="tags-container">
+                    <div style="font-size: 12px; color: #999; padding: 5px;">加载中...</div>
+                </div>
+            </div>
+
+            <button type="submit">立即注册</button>
+        </form>
+
+        <form id="forgotPasswordForm" class="form-toggle">
+            <h3 style="margin-top: 0; color: #555;">重置密码</h3>
+            <input type="text" placeholder="请输入注册手机号" required>
+            <div class="verify-container">
+                <input type="text" placeholder="验证码" required style="width: 60%;">
+                <button type="button" class="verify-btn">发送</button>
+            </div>
+            <input type="password" placeholder="新密码" required>
+            <button type="submit">确认重置</button>
+            <a href="#" class="link" id="backToLogin">返回登录</a>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Tab 切换逻辑
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const forgotForm = document.getElementById('forgotPasswordForm');
+            const tabsContainer = document.getElementById('tabsContainer');
+
+            function switchTab(isRegister) {
+                if (isRegister) {
+                    registerTab.classList.add('active');
+                    loginTab.classList.remove('active');
+                    registerForm.style.display = 'block';
+                    loginForm.style.display = 'none';
+                    forgotForm.style.display = 'none';
+                    tabsContainer.classList.add('show-register');
+                    // 切换到注册时，加载标签
+                    loadTags();
+                } else {
+                    loginTab.classList.add('active');
+                    registerTab.classList.remove('active');
+                    loginForm.style.display = 'block';
+                    registerForm.style.display = 'none';
+                    forgotForm.style.display = 'none';
+                    tabsContainer.classList.remove('show-register');
+                }
+            }
+
+            registerTab.addEventListener('click', () => switchTab(true));
+            loginTab.addEventListener('click', () => switchTab(false));
+
+            document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+                e.preventDefault();
+                loginForm.style.display = 'none';
+                forgotForm.style.display = 'block';
+            });
+            document.getElementById('backToLogin').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchTab(false);
+            });
+
+            // 2. [新增] 加载标签逻辑
+            let tagsLoaded = false;
+            async function loadTags() {
+                if(tagsLoaded) return;
+                try {
+                    const res = await fetch('/get_tags_for_register');
+                    const data = await res.json();
+                    const container = document.getElementById('tagsContainer');
+                    container.innerHTML = '';
+                    
+                    if(data.success && data.tags.length > 0) {
+                        data.tags.forEach(tag => {
+                            const label = document.createElement('label');
+                            label.title = tag.category;
+                            label.innerHTML = `
+                                <input type="checkbox" class="tag-checkbox" value="${tag.id}">
+                                <span class="tag-label">${tag.tag_name}</span>
+                            `;
+                            container.appendChild(label);
+                        });
+                        tagsLoaded = true;
+                    } else {
+                        container.innerHTML = '<span style="font-size:12px;color:#999">暂无标签</span>';
+                    }
+                } catch(e) {
+                    console.error("加载标签出错:", e);
+                }
+            }
+
+            // 3. 登录提交
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const username = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                try {
+                    const res = await fetch('/login', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({username, password})
+                    });
+                    const data = await res.json();
+                    if(data.status === 'success') {
+                        window.location.href = data.redirect_url;
+                    } else {
+                        alert(data.message);
+                    }
+                } catch(err) {
+                    alert('登录请求失败');
+                }
+            });
+
+            // 4. [修改] 注册提交 (含标签数据)
+            registerForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // 收集选中的标签 ID
+                const selectedTags = Array.from(document.querySelectorAll('.tag-checkbox:checked'))
+                                          .map(cb => parseInt(cb.value));
+
+                const formData = {
+                    username: document.getElementById('registerUsername').value,
+                    password: document.getElementById('registerPassword').value,
+                    phone: document.getElementById('registerPhone').value,
+                    code: document.getElementById('registerCode').value,
+                    age: document.getElementById('registerAge').value,
+                    sex: document.getElementById('registerSex').value,
+                    localplace: document.getElementById('registerPlace').value,
+                    occupation: document.getElementById('registerJob').value,
+                    selected_tags: selectedTags // 发送给后端
+                };
+
+                try {
+                    const res = await fetch('/register', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(formData)
+                    });
+                    const data = await res.json();
+                    if(data.success) {
+                        alert('注册成功！');
+                        window.location.href = '/next_page'; // 跳转到主页
+                    } else {
+                        alert(data.message);
+                    }
+                } catch(err) {
+                    alert('注册请求失败');
+                }
+            });
+
+            // 5. 验证码发送 (模拟)
+            document.getElementById('sendCodeBtn').addEventListener('click', async () => {
+                const phone = document.getElementById('registerPhone').value;
+                if(!phone) return alert('请输入手机号');
+                
+                try {
+                    const res = await fetch('/send_verify_code', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({phone})
+                    });
+                    const data = await res.json();
+                    if(data.success) {
+                        alert(`验证码已发送: ${data.verify_code} (测试用)`);
+                    } else {
+                        alert(data.message);
+                    }
+                } catch(err) {
+                    alert('发送失败');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

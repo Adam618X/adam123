@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>注册页面</title>
+    <style>
+        body{
+            background-image:url('/static/test1.jpg');
+            background-repeat:no-repeat;
+            background-size:cover;
+            background-position:center center;
+            margin:0;
+            padding:0;
+            font-family:Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .error {
+            color: #ff0000;
+            font-size: 12px;
+            margin-left: 1250px;
+            margin-top: 2px;
+            display: none;
+        }
+
+        .username {
+            margin-left: 1250px;
+            margin-top: 200px;
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .username1 {
+            width: 150px;
+            outline: none;
+            height: 20px;
+            padding: 2px 4px;
+            border: 1px solid #333;
+            border-radius: 2px;
+        }
+
+        /* 手机号样式 */
+        .phone {
+            margin-left: 1250px;
+            margin-top: 5px;
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .phone1 {
+            width: 150px;
+            outline: none;
+            height: 20px;
+            padding: 2px 4px;
+            border: 1px solid #333;
+            border-radius: 2px;
+        }
+        .verify-btn {
+            width: 100px;
+            height: 26px;
+            margin-left: 8px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            background-color: #f5f5f5;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .verify-btn:disabled {
+            background-color: #eee;
+            cursor: not-allowed;
+            color: #999;
+        }
+
+        /* 验证码样式 */
+        .verify-code {
+            margin-left: 1250px;
+            margin-top: 5px;
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .code1 {
+            width: 150px;
+            outline: none;
+            height: 20px;
+            padding: 2px 4px;
+            border: 1px solid #333;
+            border-radius: 2px;
+        }
+
+        .password {
+            margin-left: 1250px;
+            margin-top: 5px;
+            display: flex;
+            gap: 19px;
+            align-items: center;
+        }
+        .password1 {
+            width: 150px;
+            height: 20px;
+            outline: none;
+            padding: 2px 4px;
+            border: 1px solid #333;
+            border-radius: 2px;
+        }
+
+        .sex {
+            margin-left: 1250px;
+            margin-top: 5px;
+            display: flex;
+            gap: 19px;
+            align-items: center;
+        }
+        .sex-group {
+            display: flex;
+            gap: 8px;
+        }
+        .sex-radio {
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+        .sex-label {
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .age {
+            margin-left: 1240px;
+            margin-top: 5px;
+            display: flex;
+            gap: -1px;
+            align-items: center;
+        }
+        .age-select {
+            width: 158px;
+            height: 26px;
+            outline: none;
+            padding: 2px 4px;
+            border: 1px solid #333;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .localplace {
+            margin-left: 1250px;
+            margin-top: 5px;
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .localplace-select {
+            width: 158px;
+            height: 26px;
+            outline: none;
+            padding: 2px 4px;
+            border: 1px solid #333;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        /* 职业样式 */
+        .occupation {
+            margin-left: 1250px;
+            margin-top: 5px;
+            display: flex;
+            gap: 19px;
+            align-items: center;
+        }
+        .occupation-input {
+            width: 150px;
+            height: 20px;
+            outline: none;
+            padding: 2px 4px;
+            border: 1px solid #333;
+            border-radius: 2px;
+        }
+        .occupation-hint {
+            margin-left: 1250px;
+            margin-top: 1px;
+            font-size: 11px;
+            color: #666;
+            display: block;
+        }
+
+        .submit {
+            width: 100px;
+            height: 26px;
+            margin-top: 15px;
+            margin-left: 1300px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            background-color: #f5f5f5;
+            cursor: pointer;
+        }
+        .submit:hover {
+            background-color: #eee;
+        }
+
+        label {
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+<form id="form2" method="POST">
+    <div class="register-box">
+        <!-- 用户名 -->
+        <div class="username">
+            <label>用户名：</label>
+            <input class="username1" type="text" placeholder="请输入用户名" id="username" required>
+        </div>
+        <div class="error" id="usernameError">用户名不能为空</div>
+
+        <!-- 手机号 + 发送验证码 -->
+        <div class="phone">
+            <label>手机号：</label>
+            <input class="phone1" type="tel" placeholder="请输入11位手机号" id="phone" maxlength="11" required>
+            <button type="button" class="verify-btn" id="sendVerifyBtn">发送验证码</button>
+        </div>
+        <div class="error" id="phoneError">请输入正确的11位手机号</div>
+
+        <!-- 验证码 -->
+        <div class="verify-code">
+            <label>验证码：</label>
+            <input class="code1" type="text" placeholder="请输入6位验证码" id="verifyCode" maxlength="6" required>
+        </div>
+        <div class="error" id="codeError">验证码不能为空或错误</div>
+
+        <!-- 密码 -->
+        <div class="password">
+            <label>密码：</label>
+            <input class="password1" type="password" placeholder="请输入密码" id="password" required>
+        </div>
+        <div class="error" id="passwordError">密码长度不能少于6位</div>
+
+        <!-- 性别 -->
+        <div class="sex">
+            <label>性别：</label>
+            <div class="sex-group">
+                <input type="radio" name="sex" value="男" class="sex-radio" id="sexMale" checked>
+                <label for="sexMale" class="sex-label">男</label>
+            </div>
+            <div class="sex-group">
+                <input type="radio" name="sex" value="女" class="sex-radio" id="sexFemale">
+                <label for="sexFemale" class="sex-label">女</label>
+            </div>
+            <div class="sex-group">
+                <input type="radio" name="sex" value="其他" class="sex-radio" id="sexOther">
+                <label for="sexOther" class="sex-label">其他</label>
+            </div>
+        </div>
+
+        <!-- 年龄范围 -->
+        <div class="age">
+            <label>年龄范围：</label>
+            <select class="age-select" id="ageRange" required>
+                <option value="">请选择年龄范围</option>
+                <option value="18-25">18-25岁</option>
+                <option value="26-35">26-35岁</option>
+                <option value="36-45">36-45岁</option>
+                <option value="46-55">46-55岁</option>
+                <option value="56-65">56-65岁</option>
+                <option value="65+">65岁以上</option>
+            </select>
+        </div>
+        <div class="error" id="ageError">请选择年龄范围</div>
+
+        <!-- 所在地 -->
+        <div class="localplace">
+            <label>所在地：</label>
+            <select class="localplace-select" id="localplace" required>
+                <option value="">请选择大区</option>
+                <option value="华东地区">华东地区</option>
+                <option value="华北地区">华北地区</option>
+                <option value="华南地区">华南地区</option>
+                <option value="华中地区">华中地区</option>
+                <option value="西北地区">西北地区</option>
+                <option value="西南地区">西南地区</option>
+                <option value="东北地区">东北地区</option>
+                <option value="港澳台地区">港澳台地区</option>
+            </select>
+        </div>
+        <div class="error" id="localplaceError">请选择所在地</div>
+        <!-- 职业（选填） -->
+        <div class="occupation">
+            <label>职业：</label>
+            <input class="occupation-input" type="text" placeholder="请输入职业（选填）" id="occupation">
+        </div>
+        <span class="occupation-hint">提示：此字段为选填，不填则不储存</span>
+
+        <!-- 提交按钮 -->
+        <div class="button">
+            <input class="submit" type="submit" value="提交" id="submitBtn">
+        </div>
+    </div>
+</form>
+
+<script>
+    // 元素获取
+    const form = document.getElementById('form2');
+    const usernameInput = document.getElementById('username');
+    const phoneInput = document.getElementById('phone');
+    const sendVerifyBtn = document.getElementById('sendVerifyBtn');
+    const verifyCodeInput = document.getElementById('verifyCode');
+    const passwordInput = document.getElementById('password');
+    const ageSelect = document.getElementById('ageRange');
+    const localplaceSelect = document.getElementById('localplace');
+    const occupationInput = document.getElementById('occupation');
+
+    // 错误提示元素
+    const usernameError = document.getElementById('usernameError');
+    const phoneError = document.getElementById('phoneError');
+    const codeError = document.getElementById('codeError');
+    const passwordError = document.getElementById('passwordError');
+    const ageError = document.getElementById('ageError');
+    const localplaceError = document.getElementById('localplaceError');
+
+    // 验证码变量
+    let countdown = 0;
+    let timer = null;
+
+    // 手机号格式校验
+    function isPhoneValid(phone) {
+        const reg = /^1[3-9]\d{9}$/;
+        return reg.test(phone);
+    }
+
+    // 发送验证码逻辑
+    sendVerifyBtn.addEventListener('click', async function() {
+        const phone = phoneInput.value.trim();
+        if (!phone) {
+            showError(phoneError, '请先输入手机号');
+            return;
+        }
+        if (!isPhoneValid(phone)) {
+            showError(phoneError, '请输入正确的11位手机号');
+            return;
+        }
+        hideError(phoneError);
+
+        // 调用后端发送验证码接口
+        try {
+            const response = await fetch('/send_verify_code', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone: phone })
+            });
+            const data = await response.json();
+            if (data.success) {
+                // 开发环境直接弹出测试验证码
+                alert(`验证码已发送至 ${phone}，120秒内有效\n测试验证码：${data.verify_code}`);
+
+                // 倒计时
+                countdown = 120;
+                sendVerifyBtn.disabled = true;
+                updateCountdown();
+                timer = setInterval(() => {
+                    countdown--;
+                    updateCountdown();
+                    if (countdown <= 0) {
+                        clearInterval(timer);
+                        sendVerifyBtn.disabled = false;
+                        sendVerifyBtn.textContent = '发送验证码';
+                    }
+                }, 1000);
+            } else {
+                alert('发送失败：' + data.message);
+            }
+        } catch (err) {
+            console.error('发送验证码错误：', err);
+            alert('网络错误，请重试');
+        }
+    });
+
+    // 更新倒计时文本
+    function updateCountdown() {
+        sendVerifyBtn.textContent = `重新发送(${countdown}s)`;
+    }
+
+    // 错误显示/隐藏
+    function showError(el, msg) {
+        el.textContent = msg;
+        el.style.display = 'block';
+    }
+    function hideError(el) {
+        el.style.display = 'none';
+    }
+
+    // 表单验证
+    function validateForm() {
+        let isValid = true;
+
+        // 用户名
+        if (!usernameInput.value.trim()) {
+            showError(usernameError, '用户名不能为空');
+            isValid = false;
+        } else {
+            hideError(usernameError);
+        }
+
+        // 手机号
+        const phone = phoneInput.value.trim();
+        if (!phone) {
+            showError(phoneError, '请输入手机号');
+            isValid = false;
+        } else if (!isPhoneValid(phone)) {
+            showError(phoneError, '请输入正确的11位手机号');
+            isValid = false;
+        } else {
+            hideError(phoneError);
+        }
+
+        // 验证码
+        const inputCode = verifyCodeInput.value.trim();
+        if (!inputCode) {
+            showError(codeError, '验证码不能为空');
+            isValid = false;
+        } else {
+            hideError(codeError);
+        }
+
+        // 密码
+        if (passwordInput.value.length < 6) {
+            showError(passwordError, '密码长度不能少于6位');
+            isValid = false;
+        } else {
+            hideError(passwordError);
+        }
+
+        // 年龄范围
+        if (!ageSelect.value) {
+            showError(ageError, '请选择年龄范围');
+            isValid = false;
+        } else {
+            hideError(ageError);
+        }
+
+        // 所在地
+        if (!localplaceSelect.value) {
+            showError(localplaceError, '请选择所在地');
+            isValid = false;
+        } else {
+            hideError(localplaceError);
+        }
+
+        return isValid;
+    }
+
+    // 实时验证
+    usernameInput.addEventListener('blur', () => {
+        usernameInput.value.trim() ? hideError(usernameError) : showError(usernameError, '用户名不能为空');
+    });
+    phoneInput.addEventListener('blur', () => {
+        isPhoneValid(phoneInput.value.trim()) ? hideError(phoneError) : showError(phoneError, '请输入正确的11位手机号');
+    });
+    verifyCodeInput.addEventListener('blur', () => {
+        verifyCodeInput.value.trim() ? hideError(codeError) : showError(codeError, '验证码不能为空');
+    });
+    passwordInput.addEventListener('blur', () => {
+        passwordInput.value.length >= 6 ? hideError(passwordError) : showError(passwordError, '密码长度不能少于6位');
+    });
+    ageSelect.addEventListener('blur', () => {
+        ageSelect.value ? hideError(ageError) : showError(ageError, '请选择年龄范围');
+    });
+    localplaceSelect.addEventListener('blur', () => {
+        localplaceSelect.value ? hideError(localplaceError) : showError(localplaceError, '请选择所在地');
+    });
+
+    // 表单提交
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        if (!validateForm()) {
+            return;
+        }
+
+        // 收集表单数据
+        const formData = {
+            username: usernameInput.value.trim(),
+            password: passwordInput.value.trim(),
+            phone: phoneInput.value.trim(),
+            code: verifyCodeInput.value.trim(),  // 后端字段为code，前端同步
+            sex: document.querySelector('input[name="sex"]:checked').value,
+            age: ageSelect.value,
+            localplace: localplaceSelect.value,
+            occupation: occupationInput.value.trim()  // 职业可选
+        };
+
+        // 发送注册请求
+        fetch('/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData),
+            credentials: 'same-origin'
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('网络请求失败');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    alert(`注册成功！您的用户ID：${data.user_id}\n即将跳转到登录页`);
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1500);
+                } else {
+                    alert('注册失败：' + (data.message || '未知错误'));
+                    if (data.message.includes('用户名已存在')) {
+                        usernameInput.focus();
+                    } else if (data.message.includes('验证码')) {
+                        verifyCodeInput.focus();
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('提交错误：', error);
+                alert('提交失败，请检查网络后重试');
+            });
+    });
+</script>
+</body>
+</html>
